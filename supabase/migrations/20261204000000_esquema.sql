@@ -334,6 +334,16 @@ drop policy if exists ventas_leer on public.ventas;
 create policy ventas_leer on public.ventas for select to authenticated using (public.es_personal());
 
 -- Las escrituras sensibles pasan solo por funciones del servidor
+-- Permisos explícitos: los proyectos nuevos de Supabase ya no los dan por defecto.
+-- RLS sigue decidiendo qué filas ve cada uno; esto solo abre la puerta de cada tabla.
+grant usage on schema public to anon, authenticated, service_role;
+grant select on public.sedes, public.planes, public.ajustes to anon;
+grant select on public.perfiles, public.sedes, public.planes, public.ajustes, public.productos,
+  public.alumnos, public.pagos, public.asistencias, public.clases_prueba, public.ventas to authenticated;
+grant update on public.sedes, public.planes, public.ajustes to authenticated;
+grant insert, update on public.productos to authenticated;
+grant all on all tables in schema public to service_role;
+
 revoke insert, update, delete on public.alumnos, public.pagos, public.asistencias, public.clases_prueba, public.ventas from anon, authenticated;
 grant update (activo, notas, sede_id, plan_id) on public.alumnos to authenticated;
 grant update (estado) on public.clases_prueba to authenticated;
