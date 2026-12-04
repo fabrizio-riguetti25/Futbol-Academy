@@ -27,12 +27,12 @@ export function Cabecera({ simple = false }: { simple?: boolean }) {
             <ul className="flex items-center gap-1">
               {NAV.map((n) => (
                 <li key={n.href}>
-                  <a
+                  <Link
                     href={n.href}
                     className="rounded-md px-3 py-2 font-cond text-[1.02rem] font-semibold text-tinta no-underline transition-colors hover:bg-malla hover:text-elite"
                   >
                     {n.texto}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

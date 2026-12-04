@@ -145,10 +145,6 @@ export function AsiEntrenamos() {
 
 /* ───────────── Horarios y sedes ───────────── */
 
-function nombrePlan(planes: Plan[], id: string) {
-  return planes.find((p) => p.id === id)?.nombre ?? id;
-}
-
 function TarjetaSede({ sede, planes }: { sede: Sede; planes: Plan[] }) {
   // Agrupar horarios por plan, respetando el orden de los planes
   const grupos = planes

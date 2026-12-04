@@ -117,7 +117,7 @@
   .sobre-azul .boton-linea:hover { background: rgb(255 255 255 / 0.1); }
   .boton-verde { background: #1f8a4c; color: #fff; }
   .boton-verde:hover { background: #18703d; }
-  .boton-chico { min-height: 2.5rem; padding: 0.5rem 0.9rem; font-size: 0.95rem; }
+  .boton-chico { min-height: 2.75rem; padding: 0.5rem 0.9rem; font-size: 0.95rem; }
 
   /* Las cinco barras del escudo: firma visual */
   .barras {
@@ -193,9 +193,9 @@
 }
 
 /* ── Entrada del titular: una sola escena orquestada ── */
+.titular-linea { display: block; }
 @media (prefers-reduced-motion: no-preference) {
   .titular-linea {
-    display: block;
     animation: subir 900ms var(--ease-salida) both;
   }
   .titular-linea:nth-child(2) { animation-delay: 90ms; }

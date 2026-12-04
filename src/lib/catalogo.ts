@@ -33,6 +33,7 @@ export type Plan = {
   precio: number;
   referencial: boolean;
   orden: number;
+  activo?: boolean;
 };
 
 export type Ajustes = {
